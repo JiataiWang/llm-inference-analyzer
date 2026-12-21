@@ -741,7 +741,7 @@ def api_v1_analyze(  # sync def: FastAPI runs it in a worker thread (blocking HF
             "note": "no compute/bandwidth spec for this hardware; pass a known "
                     f"gpu ({', '.join(sorted(core.GPU_PERF))}) for roofline bounds"},
         "report_url": f"{BASE_URL}/reports/{slug}.html",
-        "report_note": "interactive 4-tab report (deep links: #evidence #estimate "
+        "report_note": "interactive 5-tab report (deep links: #forward #evidence #estimate "
                        "#parallel #roofline; in-page zh/en switcher); requires "
                        "HuggingFace login in a browser; generating in background "
                        "if absent — may take ~1 min on first request",

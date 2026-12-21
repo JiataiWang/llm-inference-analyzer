@@ -355,9 +355,11 @@
   tr.sep td { border-top:2px solid var(--grid) }
   .num { text-align:right; font-variant-numeric:tabular-nums }
   td.oomcell { color:var(--s6); font-weight:600 }
+$forward_css
 </style></head><body><div class="wrap">
   <div class="topbar">
     <div>
+      <div id="fc-heading"></div>
       <h1 id="h-title">$title</h1>
       <p class="subtitle" id="h-subtitle">$subtitle</p>
       <p class="meta" id="h-meta">$meta</p>
@@ -405,17 +407,19 @@
   </div>
 
   <div class="tabs">
+    <button class="tab" id="tab-btn-forward">模型架构</button>
     <button class="tab active" id="tab-btn-evidence">$tab_evidence</button>
     <button class="tab " id="tab-btn-estimate">$tab_estimate</button>
     <button class="tab" id="tab-btn-parallel">$tab_parallel</button>
     <button class="tab" id="tab-btn-roofline">$tab_roofline</button>
   </div>
 
+  <div id="tab-forward"></div>
   <div id="tab-evidence">$evidence</div>
 
   <div id="tab-estimate">
     <div class="cols">
-      <div class="panel"><h2 id="h-struct-title">$struct_title</h2><div id="h-struct">$struct</div></div>
+      <div class="panel"><h2 id="h-struct-title">$struct_title</h2><button type="button" id="open-forward">在画布中展开 ↗</button><div id="h-struct">$struct</div></div>
       <div>
         <div class="grp" id="h-grp-static">$grp_static</div>
         <div id="h-static-cards">$static_cards</div>
@@ -474,6 +478,7 @@
 <script>
 var D = $viz_json;
 var EP_INIT = $ep_init;
+$forward_js
 $app_js
 </script>
 </body></html>

@@ -50,8 +50,19 @@ def report_version() -> str:
     """Hash over everything baked into a report page (math + markup + i18n) —
     a cached report whose stored version differs is stale and gets regenerated
     on next view."""
-    return _files_hash("main.py", "engine.py", "i18n.py",
-                       "template.html", "template.js")
+    from importlib import metadata
+    shell = _files_hash("main.py", "engine.py", "i18n.py",
+                       "template.html", "template.js", "forward_source.py",
+                       "forward_graph.py", "forward_report.py",
+                       "forward_canvas.js", "forward_canvas.css")
+    try:
+        release = metadata.version("transformers")
+    except metadata.PackageNotFoundError:
+        release = ""
+    keys = ("TRANSFORMERS_MODELS_DIR", "TRANSFORMERS_SOURCE_REF",
+            "TRANSFORMERS_OFFLINE", "HF_HUB_OFFLINE")
+    inputs = (shell, release, *(os.getenv(k, "") for k in keys))
+    return hashlib.sha256(repr(inputs).encode()).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------- config prep

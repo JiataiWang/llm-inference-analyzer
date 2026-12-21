@@ -43,7 +43,7 @@
   .card a.title { font-weight:600; color:var(--ink); text-decoration:none; font-size:16px;
     word-break:break-all }
   .card a.title:hover { color:var(--accent) }
-  .card .tabs { display:flex; gap:12px; font-size:12.5px; margin-top:2px }
+  .card .tabs { display:flex; flex-wrap:wrap; gap:10px; font-size:12.5px; margin-top:2px }
   .card .tabs a { color:var(--muted); text-decoration:none }
   .card .tabs a:hover { color:var(--accent) }
   .card .foot { display:flex; align-items:center; justify-content:flex-end;
@@ -118,7 +118,7 @@ let page = 1;
 
 const I18N = {
   zh: {
-    subtitle: '显存拆解 · 并行切分 · Roofline 性能上界 —— 输入 HuggingFace model ID 检索或生成分析报告',
+    subtitle: '模型架构 · 显存拆解 · 并行切分 · Roofline 性能上界 —— 输入 HuggingFace model ID 检索或生成分析报告',
     login: '使用 Hugging Face 登录', logout: '退出',
     placeholder: '搜索或输入 model ID，如 Qwen/Qwen3-32B',
     empty: '还没有任何报告',
@@ -127,11 +127,11 @@ const I18N = {
     submitting: '提交中…',
     generating: '生成中（读取 config.json 与 safetensors headers，约需十几秒）…',
     done: '完成，正在跳转…', failed: '生成失败：\n',
-    tabMem: '显存', tabPar: '并行', tabRoof: 'roofline',
+    tabForward: '模型架构', tabMem: '显存', tabPar: '并行', tabRoof: 'roofline',
     prev: '上一页', next: '下一页',
   },
   en: {
-    subtitle: 'Memory breakdown · Parallelism sharding · Roofline bounds — search or enter a HuggingFace model ID to view or generate a report',
+    subtitle: 'Model graph · Memory breakdown · Parallelism sharding · Roofline bounds — search or enter a HuggingFace model ID to view or generate a report',
     login: 'Sign in with Hugging Face', logout: 'Sign out',
     placeholder: 'Search or enter a model ID, e.g. Qwen/Qwen3-32B',
     empty: 'No reports yet',
@@ -140,7 +140,7 @@ const I18N = {
     submitting: 'Submitting…',
     generating: 'Generating (reads config.json & safetensors headers, ~15s)…',
     done: 'Done, redirecting…', failed: 'Generation failed:\n',
-    tabMem: 'Memory', tabPar: 'Parallel', tabRoof: 'roofline',
+    tabForward: 'Graph', tabMem: 'Memory', tabPar: 'Parallel', tabRoof: 'roofline',
     prev: 'Prev', next: 'Next',
   },
 };
@@ -178,6 +178,7 @@ function card(r) {
       <span class="org">${org}</span>
       <a class="title" href="/reports/${r.slug}.html">${name}</a>
       <span class="tabs">
+        <a href="/reports/${r.slug}.html#forward">${t('tabForward')}</a>
         <a href="/reports/${r.slug}.html#estimate">${t('tabMem')}</a>
         <a href="/reports/${r.slug}.html#parallel">${t('tabPar')}</a>
         <a href="/reports/${r.slug}.html#roofline">${t('tabRoof')}</a>

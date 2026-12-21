@@ -2399,9 +2399,13 @@ def render_html(a: dict, out_path: str, ctx_options: list, req_options: list,
         "batchTokens": a["batch_tokens"],
         "instances": instances or {},
     }
-    viz_json = json.dumps(viz)
+    import forward_report
+    viz["forward"] = forward_report.build(cfg)
+    # Keep source excerpts (including literal closing tags) inert in a script.
+    viz_json = json.dumps(viz, allow_nan=False).replace("<", "\\u003c")
 
     fields = dict(frags[display_lang])
+    fields.update(forward_report.assets())
     fields.update({
         "html_lang": display_lang,
         "ctx_options": ctx_options_html,

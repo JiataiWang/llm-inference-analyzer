@@ -559,6 +559,9 @@ function noteText(refs) {
 
 /* ============================ tab switching ============================ */
 function setTab(name) {
+  document.body.classList.toggle('tab-forward', name === 'forward');
+  el('tab-btn-forward').classList.toggle('active', name === 'forward');
+  if (name === 'forward') ForwardCanvas.open(D);
   // evidence is the default (no body class); estimate/parallel/roofline are class-gated
   document.body.classList.toggle('tab-estimate', name === 'estimate');
   document.body.classList.toggle('tab-parallel', name === 'parallel');
@@ -569,6 +572,9 @@ function setTab(name) {
   el('tab-btn-roofline').classList.toggle('active', name === 'roofline');
   el('fnote').style.display = name === 'estimate' ? '' : 'none';
 }
+['tab-btn-forward', 'open-forward'].forEach(function(id) {
+  el(id).addEventListener('click', function(){ setTab('forward'); });
+});
 el('tab-btn-evidence').addEventListener('click', function(){ setTab('evidence'); });
 el('tab-btn-estimate').addEventListener('click', function(){ setTab('estimate'); });
 el('tab-btn-parallel').addEventListener('click', function(){ setTab('parallel'); });
@@ -1486,7 +1492,7 @@ function renderRoofline() {
   });
 })();
 
-function renderAll(){ renderKvWarnings(); renderEstimate(); renderParallel(); renderRoofline(); }
+function renderAll(){ ForwardCanvas.sync(D); renderKvWarnings(); renderEstimate(); renderParallel(); renderRoofline(); }
 
 function renderKvWarnings(){
   var box = el('kv-warnings');
@@ -1575,6 +1581,7 @@ function applyLangFragments(lang){
   });
   document.title = fr.page_title;
   el('tab-btn-evidence').textContent = fr.tab_evidence;
+  ForwardCanvas.sync(D);
   el('tab-btn-estimate').textContent = fr.tab_estimate;
   el('tab-btn-parallel').textContent = fr.tab_parallel;
   el('tab-btn-roofline').textContent = fr.tab_roofline;
@@ -1612,3 +1619,7 @@ if (typeof location !== 'undefined') {
 }
 
 renderAll();
+if (typeof location !== 'undefined' && (location.hash === '#forward' ||
+    (D.forward?.root && !['#estimate','#parallel','#roofline','#evidence'].includes(location.hash)))) {
+  setTab('forward');
+}
